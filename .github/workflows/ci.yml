@@ -1,0 +1,47 @@
+name: User Service CI
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build_job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Java JDK 17
+        uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      - name: Build Jar
+        run: |
+          chmod +x ./gradlew
+          ./gradlew clean bootJar
+
+      - name: Verify generated JAR
+        run: |
+          ls -lh build/libs/
+          test -s build/libs/user-service.jar
+          stat -c 'JAR size: %s bytes' build/libs/user-service.jar
+          sha256sum build/libs/user-service.jar
+          jar tf build/libs/user-service.jar > "$RUNNER_TEMP/jar-contents.txt"
+          grep -q '^META-INF/MANIFEST.MF$' "$RUNNER_TEMP/jar-contents.txt"
+          grep -q '^BOOT-INF/classes/' "$RUNNER_TEMP/jar-contents.txt"
+          grep -q '^BOOT-INF/lib/' "$RUNNER_TEMP/jar-contents.txt"
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: user-service-artifact
+          path: build/libs/user-service.jar
+          retention-days: 3
+          if-no-files-found: error
