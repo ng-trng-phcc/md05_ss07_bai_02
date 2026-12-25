@@ -1,0 +1,283 @@
+build_job	Set up job	﻿2026-12-25T11:42:31.6511676Z Current runner version: '2.338.2'
+build_job	Set up job	2026-12-25T11:42:31.6543590Z ##[group]Runner Image Provisioner
+build_job	Set up job	2026-12-25T11:42:31.6544819Z Hosted Compute Agent
+build_job	Set up job	2026-12-25T11:42:31.6545680Z Version: 20261207.648
+build_job	Set up job	2026-12-25T11:42:31.6546800Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+build_job	Set up job	2026-12-25T11:42:31.6547860Z Build Date: 2026-12-07T12:11:09Z
+build_job	Set up job	2026-12-25T11:42:31.6548633Z Worker ID: {3b0e7759-04c3-41c6-acd3-a9bfdeef589c}
+build_job	Set up job	2026-12-25T11:42:31.6549372Z Region: centralus
+build_job	Set up job	2026-12-25T11:42:31.6549923Z Cloud: Azure
+build_job	Set up job	2026-12-25T11:42:31.6550526Z ##[endgroup]
+build_job	Set up job	2026-12-25T11:42:31.6552802Z ##[group]Operating System
+build_job	Set up job	2026-12-25T11:42:31.6553615Z Ubuntu
+build_job	Set up job	2026-12-25T11:42:31.6554167Z 26.04.1
+build_job	Set up job	2026-12-25T11:42:31.6554677Z LTS
+build_job	Set up job	2026-12-25T11:42:31.6555232Z ##[endgroup]
+build_job	Set up job	2026-12-25T11:42:31.6555828Z ##[group]Runner Image
+build_job	Set up job	2026-12-25T11:42:31.6556407Z Image: ubuntu-26.04
+build_job	Set up job	2026-12-25T11:42:31.6557099Z Version: 20261214.36.1
+build_job	Set up job	2026-12-25T11:42:31.6558148Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+build_job	Set up job	2026-12-25T11:42:31.6559929Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+build_job	Set up job	2026-12-25T11:42:31.6560968Z ##[endgroup]
+build_job	Set up job	2026-12-25T11:42:31.6562406Z ##[group]GITHUB_TOKEN Permissions
+build_job	Set up job	2026-12-25T11:42:31.6565284Z Contents: read
+build_job	Set up job	2026-12-25T11:42:31.6565989Z Metadata: read
+build_job	Set up job	2026-12-25T11:42:31.6566547Z ##[endgroup]
+build_job	Set up job	2026-12-25T11:42:31.6568959Z Secret source: Actions
+build_job	Set up job	2026-12-25T11:42:31.6570003Z Cache mode: write
+build_job	Set up job	2026-12-25T11:42:31.6570853Z Prepare workflow directory
+build_job	Set up job	2026-12-25T11:42:31.6907962Z Prepare all required actions
+build_job	Set up job	2026-12-25T11:42:31.6979912Z Getting action download info
+build_job	Set up job	2026-12-25T11:42:32.0418343Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+build_job	Set up job	2026-12-25T11:42:32.1598143Z Download action repository 'actions/setup-java@v6' (SHA:d1374f8ac74474200d16ef8ecee22c7ae7a51880)
+build_job	Set up job	2026-12-25T11:42:32.6601109Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+build_job	Set up job	2026-12-25T11:42:32.8657358Z Complete job name: build_job
+build_job	Checkout code	﻿2026-12-25T11:42:32.9558271Z ##[group]Run actions/checkout@v7
+build_job	Checkout code	2026-12-25T11:42:32.9559260Z with:
+build_job	Checkout code	2026-12-25T11:42:32.9559790Z   repository: ng-trng-phcc/md05_ss07_bai_02
+build_job	Checkout code	2026-12-25T11:42:32.9563894Z   token: ***
+build_job	Checkout code	2026-12-25T11:42:32.9564385Z   ssh-strict: true
+build_job	Checkout code	2026-12-25T11:42:32.9564857Z   ssh-user: git
+build_job	Checkout code	2026-12-25T11:42:32.9565337Z   persist-credentials: true
+build_job	Checkout code	2026-12-25T11:42:32.9565868Z   clean: true
+build_job	Checkout code	2026-12-25T11:42:32.9566349Z   sparse-checkout-cone-mode: true
+build_job	Checkout code	2026-12-25T11:42:32.9566913Z   fetch-depth: 1
+build_job	Checkout code	2026-12-25T11:42:32.9567381Z   fetch-tags: false
+build_job	Checkout code	2026-12-25T11:42:32.9567879Z   show-progress: true
+build_job	Checkout code	2026-12-25T11:42:32.9568364Z   lfs: false
+build_job	Checkout code	2026-12-25T11:42:32.9568818Z   submodules: false
+build_job	Checkout code	2026-12-25T11:42:32.9569299Z   set-safe-directory: true
+build_job	Checkout code	2026-12-25T11:42:32.9569844Z   allow-unsafe-pr-checkout: false
+build_job	Checkout code	2026-12-25T11:42:32.9570664Z ##[endgroup]
+build_job	Checkout code	2026-12-25T11:42:33.0627119Z Syncing repository: ng-trng-phcc/md05_ss07_bai_02
+build_job	Checkout code	2026-12-25T11:42:33.0630128Z ##[group]Getting Git version info
+build_job	Checkout code	2026-12-25T11:42:33.0631751Z Working directory is '/home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02'
+build_job	Checkout code	2026-12-25T11:42:33.0633861Z [command]/usr/bin/git version
+build_job	Checkout code	2026-12-25T11:42:33.0634809Z git version 2.56.1
+build_job	Checkout code	2026-12-25T11:42:33.0654915Z ##[endgroup]
+build_job	Checkout code	2026-12-25T11:42:33.0665858Z Temporarily overriding HOME='/home/runner/work/_temp/74bf0066-7930-4faa-bf16-9f16c340446f' before making global git config changes
+build_job	Checkout code	2026-12-25T11:42:33.0668614Z Adding repository directory to the temporary git global config as a safe directory
+build_job	Checkout code	2026-12-25T11:42:33.0671453Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02
+build_job	Checkout code	2026-12-25T11:42:33.0744768Z Deleting the contents of '/home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02'
+build_job	Checkout code	2026-12-25T11:42:33.0748408Z ##[group]Determining repository object format
+build_job	Checkout code	2026-12-25T11:42:33.0750477Z ##[endgroup]
+build_job	Checkout code	2026-12-25T11:42:33.0752491Z ##[group]Initializing the repository
+build_job	Checkout code	2026-12-25T11:42:33.0755107Z [command]/usr/bin/git init /home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02
+build_job	Checkout code	2026-12-25T11:42:33.0885039Z hint: Using 'master' as the name for the initial branch. This default branch name
+build_job	Checkout code	2026-12-25T11:42:33.0886641Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build_job	Checkout code	2026-12-25T11:42:33.0888030Z hint: to use in all of your new repositories, which will suppress this warning,
+build_job	Checkout code	2026-12-25T11:42:33.0888980Z hint: call:
+build_job	Checkout code	2026-12-25T11:42:33.0889624Z hint:
+build_job	Checkout code	2026-12-25T11:42:33.0890202Z hint: 	git config --global init.defaultBranch <name>
+build_job	Checkout code	2026-12-25T11:42:33.0890881Z hint:
+build_job	Checkout code	2026-12-25T11:42:33.0891866Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build_job	Checkout code	2026-12-25T11:42:33.0893058Z hint: 'development'. The just-created branch can be renamed via this command:
+build_job	Checkout code	2026-12-25T11:42:33.0893853Z hint:
+build_job	Checkout code	2026-12-25T11:42:33.0894308Z hint: 	git branch -m <name>
+build_job	Checkout code	2026-12-25T11:42:33.0895182Z hint:
+build_job	Checkout code	2026-12-25T11:42:33.0896461Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build_job	Checkout code	2026-12-25T11:42:33.0898571Z Initialized empty Git repository in /home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02/.git/
+build_job	Checkout code	2026-12-25T11:42:33.0926039Z [command]/usr/bin/git remote add origin https://github.com/ng-trng-phcc/md05_ss07_bai_02
+build_job	Checkout code	2026-12-25T11:42:33.0994196Z ##[endgroup]
+build_job	Checkout code	2026-12-25T11:42:33.0995104Z ##[group]Disabling automatic garbage collection
+build_job	Checkout code	2026-12-25T11:42:33.0995850Z [command]/usr/bin/git config --local gc.auto 0
+build_job	Checkout code	2026-12-25T11:42:33.1027642Z ##[endgroup]
+build_job	Checkout code	2026-12-25T11:42:33.1029000Z ##[group]Setting up auth
+build_job	Checkout code	2026-12-25T11:42:33.1029922Z Removing SSH command configuration
+build_job	Checkout code	2026-12-25T11:42:33.1034711Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build_job	Checkout code	2026-12-25T11:42:33.1081940Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build_job	Checkout code	2026-12-25T11:42:33.1607099Z Removing HTTP extra header
+build_job	Checkout code	2026-12-25T11:42:33.1612524Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build_job	Checkout code	2026-12-25T11:42:33.1645346Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build_job	Checkout code	2026-12-25T11:42:33.1917682Z Removing includeIf entries pointing to credentials config files
+build_job	Checkout code	2026-12-25T11:42:33.1923087Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build_job	Checkout code	2026-12-25T11:42:33.1960519Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build_job	Checkout code	2026-12-25T11:42:33.2236187Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-7a47ae50-a6c1-4454-ad92-ddfe03c2300d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build_job	Checkout code	2026-12-25T11:42:33.2275493Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02/.git.path /home/runner/work/_temp/git-credentials-7a47ae50-a6c1-4454-ad92-ddfe03c2300d.config
+build_job	Checkout code	2026-12-25T11:42:33.2307957Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7a47ae50-a6c1-4454-ad92-ddfe03c2300d.config
+build_job	Checkout code	2026-12-25T11:42:33.2346482Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7a47ae50-a6c1-4454-ad92-ddfe03c2300d.config
+build_job	Checkout code	2026-12-25T11:42:33.2413928Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7a47ae50-a6c1-4454-ad92-ddfe03c2300d.config
+build_job	Checkout code	2026-12-25T11:42:33.2459638Z ##[endgroup]
+build_job	Checkout code	2026-12-25T11:42:33.2460852Z ##[group]Fetching the repository
+build_job	Checkout code	2026-12-25T11:42:33.2467745Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +d41a5a635787c24bca9745fff05b1359956be076:refs/remotes/origin/main
+build_job	Checkout code	2026-12-25T11:42:33.5647078Z From https://github.com/ng-trng-phcc/md05_ss07_bai_02
+build_job	Checkout code	2026-12-25T11:42:33.5650530Z  * [new ref]         d41a5a635787c24bca9745fff05b1359956be076 -> origin/main
+build_job	Checkout code	2026-12-25T11:42:33.5657788Z [command]/usr/bin/git branch --list --remote origin/main
+build_job	Checkout code	2026-12-25T11:42:33.5686691Z   origin/main
+build_job	Checkout code	2026-12-25T11:42:33.5696418Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+build_job	Checkout code	2026-12-25T11:42:33.5721696Z d41a5a635787c24bca9745fff05b1359956be076
+build_job	Checkout code	2026-12-25T11:42:33.5727426Z ##[endgroup]
+build_job	Checkout code	2026-12-25T11:42:33.5729267Z ##[group]Determining the checkout info
+build_job	Checkout code	2026-12-25T11:42:33.5731971Z ##[endgroup]
+build_job	Checkout code	2026-12-25T11:42:33.5733417Z [command]/usr/bin/git sparse-checkout disable
+build_job	Checkout code	2026-12-25T11:42:33.5790554Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build_job	Checkout code	2026-12-25T11:42:33.5825985Z ##[group]Checking out the ref
+build_job	Checkout code	2026-12-25T11:42:33.5828629Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+build_job	Checkout code	2026-12-25T11:42:33.5941547Z Switched to a new branch 'main'
+build_job	Checkout code	2026-12-25T11:42:33.5947631Z branch 'main' set up to track 'origin/main'.
+build_job	Checkout code	2026-12-25T11:42:33.5956317Z ##[endgroup]
+build_job	Checkout code	2026-12-25T11:42:33.6004274Z [command]/usr/bin/git log -1 --format=%H
+build_job	Checkout code	2026-12-25T11:42:33.6031613Z d41a5a635787c24bca9745fff05b1359956be076
+build_job	Setup Java JDK 17	﻿2026-12-25T11:42:33.6698055Z ##[group]Run actions/setup-java@v6
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6699297Z with:
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6700160Z   java-version: 17
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6701150Z   distribution: temurin
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6702488Z   java-package: jdk
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6703465Z   check-latest: false
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6704461Z   force-download: false
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6705463Z   set-default: true
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6706413Z   server-id: github
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6707471Z   mvn-repositories-include-central: true
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6708872Z   mvn-repositories-prioritize-central: true
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6710242Z   overwrite-settings: true
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6711462Z   cache-read-only: false
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6712536Z   job-status: success
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6722157Z   token: ***
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6723145Z   show-download-progress: false
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6724333Z   problem-matcher: false
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.6725358Z ##[endgroup]
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7508283Z ##[group]Installed distributions
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7599991Z Resolved Java 17.0.21+2 from tool-cache
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7602399Z Setting Java 17.0.21+2 as the default
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7608286Z 
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7609034Z Java configuration:
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7610457Z   Distribution: temurin
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7611855Z   Version: 17.0.21+2
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7613608Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7614805Z 
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7615840Z ##[endgroup]
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7634903Z Creating settings.xml with server-id: github
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7641443Z Creating toolchains.xml for JDK version 17 from temurin
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7644730Z Writing to /home/runner/.m2/settings.xml
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7654749Z Writing to /home/runner/.m2/toolchains.xml
+build_job	Setup Java JDK 17	2026-12-25T11:42:33.7663847Z Configured MAVEN_ARGS to include -ntp to suppress Maven transfer progress logs. Set 'show-download-progress: true' to keep the download progress output.
+build_job	Build Jar	﻿2026-12-25T11:42:33.7844154Z ##[group]Run chmod +x ./gradlew
+build_job	Build Jar	2026-12-25T11:42:33.7845405Z ^[[36;1mchmod +x ./gradlew^[[0m
+build_job	Build Jar	2026-12-25T11:42:33.7846522Z ^[[36;1m./gradlew clean bootJar^[[0m
+build_job	Build Jar	2026-12-25T11:42:33.7892991Z shell: /usr/bin/bash -e {0}
+build_job	Build Jar	2026-12-25T11:42:33.7894077Z env:
+build_job	Build Jar	2026-12-25T11:42:33.7895346Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build_job	Build Jar	2026-12-25T11:42:33.7897418Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build_job	Build Jar	2026-12-25T11:42:33.7899091Z   MAVEN_ARGS: -ntp
+build_job	Build Jar	2026-12-25T11:42:33.7900005Z ##[endgroup]
+build_job	Build Jar	2026-12-25T11:42:34.0323207Z Fetching distribution.
+build_job	Build Jar	2026-12-25T11:42:34.0325077Z Downloading https://services.gradle.org/distributions/gradle-9.5.1-bin.zip
+build_job	Build Jar	2026-12-25T11:42:36.7988082Z .............10%.............20%..............30%.............40%.............50%..............60%.............70%..............80%.............90%.............100%
+build_job	Build Jar	2026-12-25T11:42:38.0449623Z 
+build_job	Build Jar	2026-12-25T11:42:38.0457325Z Welcome to Gradle 9.5.1!
+build_job	Build Jar	2026-12-25T11:42:38.0458106Z 
+build_job	Build Jar	2026-12-25T11:42:38.0459008Z Here are the highlights of this release:
+build_job	Build Jar	2026-12-25T11:42:38.0480099Z  - Task provenance in reports and failure messages
+build_job	Build Jar	2026-12-25T11:42:38.0481624Z  - Type-safe accessors for precompiled Kotlin Settings plugins
+build_job	Build Jar	2026-12-25T11:42:38.0492038Z 
+build_job	Build Jar	2026-12-25T11:42:38.0493059Z For more details see https://docs.gradle.org/9.5.1/release-notes.html
+build_job	Build Jar	2026-12-25T11:42:38.0494066Z 
+build_job	Build Jar	2026-12-25T11:42:38.1441834Z Starting a Gradle Daemon (subsequent builds will be faster)
+build_job	Build Jar	2026-12-25T11:42:57.4521753Z > Task :clean UP-TO-DATE
+build_job	Build Jar	2026-12-25T11:43:11.0473672Z > Task :compileJava
+build_job	Build Jar	2026-12-25T11:43:11.1441085Z > Task :processResources
+build_job	Build Jar	2026-12-25T11:43:11.1445961Z > Task :classes
+build_job	Build Jar	2026-12-25T11:43:11.1447565Z > Task :resolveMainClassName
+build_job	Build Jar	2026-12-25T11:43:13.2448177Z > Task :bootJar
+build_job	Build Jar	2026-12-25T11:43:13.3186339Z 
+build_job	Build Jar	2026-12-25T11:43:13.3231473Z [Incubating] Problems report is available at: file:///home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02/build/reports/problems/problems-report.html
+build_job	Build Jar	2026-12-25T11:43:13.3242484Z 
+build_job	Build Jar	2026-12-25T11:43:13.3263735Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+build_job	Build Jar	2026-12-25T11:43:13.3264657Z 
+build_job	Build Jar	2026-12-25T11:43:13.3265793Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+build_job	Build Jar	2026-12-25T11:43:13.3291742Z 
+build_job	Build Jar	2026-12-25T11:43:13.3293021Z For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+build_job	Build Jar	2026-12-25T11:43:13.3294399Z 
+build_job	Build Jar	2026-12-25T11:43:13.3294747Z BUILD SUCCESSFUL in 39s
+build_job	Build Jar	2026-12-25T11:43:13.3297584Z 5 actionable tasks: 4 executed, 1 up-to-date
+build_job	Build Jar	2026-12-25T11:43:13.3299031Z Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
+build_job	Verify generated JAR	﻿2026-12-25T11:43:13.6582200Z ##[group]Run ls -lh build/libs/
+build_job	Verify generated JAR	2026-12-25T11:43:13.6582615Z ^[[36;1mls -lh build/libs/^[[0m
+build_job	Verify generated JAR	2026-12-25T11:43:13.6582939Z ^[[36;1mtest -s build/libs/user-service.jar^[[0m
+build_job	Verify generated JAR	2026-12-25T11:43:13.6583340Z ^[[36;1mstat -c 'JAR size: %s bytes' build/libs/user-service.jar^[[0m
+build_job	Verify generated JAR	2026-12-25T11:43:13.6583728Z ^[[36;1msha256sum build/libs/user-service.jar^[[0m
+build_job	Verify generated JAR	2026-12-25T11:43:13.6584152Z ^[[36;1mjar tf build/libs/user-service.jar > "$RUNNER_TEMP/jar-contents.txt"^[[0m
+build_job	Verify generated JAR	2026-12-25T11:43:13.6584675Z ^[[36;1mgrep -q '^META-INF/MANIFEST.MF$' "$RUNNER_TEMP/jar-contents.txt"^[[0m
+build_job	Verify generated JAR	2026-12-25T11:43:13.6585144Z ^[[36;1mgrep -q '^BOOT-INF/classes/' "$RUNNER_TEMP/jar-contents.txt"^[[0m
+build_job	Verify generated JAR	2026-12-25T11:43:13.6585575Z ^[[36;1mgrep -q '^BOOT-INF/lib/' "$RUNNER_TEMP/jar-contents.txt"^[[0m
+build_job	Verify generated JAR	2026-12-25T11:43:13.6622861Z shell: /usr/bin/bash -e {0}
+build_job	Verify generated JAR	2026-12-25T11:43:13.6623157Z env:
+build_job	Verify generated JAR	2026-12-25T11:43:13.6623491Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build_job	Verify generated JAR	2026-12-25T11:43:13.6623998Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build_job	Verify generated JAR	2026-12-25T11:43:13.6624420Z   MAVEN_ARGS: -ntp
+build_job	Verify generated JAR	2026-12-25T11:43:13.6624640Z ##[endgroup]
+build_job	Verify generated JAR	2026-12-25T11:43:13.6717223Z total 64M
+build_job	Verify generated JAR	2026-12-25T11:43:13.6717733Z -rw-r--r-- 1 runner runner 64M Dec 25 11:43 user-service.jar
+build_job	Verify generated JAR	2026-12-25T11:43:13.6743886Z JAR size: 66720259 bytes
+build_job	Verify generated JAR	2026-12-25T11:43:13.7253311Z d1b04668dfb864e410e90948aed029d07d9560f13b183cdb68b0e78a4812d386  build/libs/user-service.jar
+build_job	Upload Artifact	﻿2026-12-25T11:43:13.8703111Z ##[group]Run actions/upload-artifact@v4
+build_job	Upload Artifact	2026-12-25T11:43:13.8703459Z with:
+build_job	Upload Artifact	2026-12-25T11:43:13.8703681Z   name: user-service-artifact
+build_job	Upload Artifact	2026-12-25T11:43:13.8703962Z   path: build/libs/user-service.jar
+build_job	Upload Artifact	2026-12-25T11:43:13.8704232Z   retention-days: 3
+build_job	Upload Artifact	2026-12-25T11:43:13.8704466Z   if-no-files-found: error
+build_job	Upload Artifact	2026-12-25T11:43:13.8704716Z   compression-level: 6
+build_job	Upload Artifact	2026-12-25T11:43:13.8704943Z   overwrite: false
+build_job	Upload Artifact	2026-12-25T11:43:13.8705439Z   include-hidden-files: false
+build_job	Upload Artifact	2026-12-25T11:43:13.8705700Z env:
+build_job	Upload Artifact	2026-12-25T11:43:13.8706014Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build_job	Upload Artifact	2026-12-25T11:43:13.8706564Z   JAVA_HOME_17_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/17.0.21-2/x64
+build_job	Upload Artifact	2026-12-25T11:43:13.8706962Z   MAVEN_ARGS: -ntp
+build_job	Upload Artifact	2026-12-25T11:43:13.8707200Z ##[endgroup]
+build_job	Upload Artifact	2026-12-25T11:43:14.0416993Z (node:2635) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+build_job	Upload Artifact	2026-12-25T11:43:14.0417979Z (Use `node --trace-deprecation ...` to show where the warning was created)
+build_job	Upload Artifact	2026-12-25T11:43:14.0465337Z With the provided path, there will be 1 file uploaded
+build_job	Upload Artifact	2026-12-25T11:43:14.0488833Z Artifact name is valid!
+build_job	Upload Artifact	2026-12-25T11:43:14.0489797Z Root directory input is valid!
+build_job	Upload Artifact	2026-12-25T11:43:14.3072393Z Beginning upload of artifact content to blob storage
+build_job	Upload Artifact	2026-12-25T11:43:14.6090225Z (node:2635) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+build_job	Upload Artifact	2026-12-25T11:43:15.0494960Z Uploaded bytes 8388608
+build_job	Upload Artifact	2026-12-25T11:43:15.3588557Z Uploaded bytes 16777216
+build_job	Upload Artifact	2026-12-25T11:43:15.4662142Z Uploaded bytes 25165824
+build_job	Upload Artifact	2026-12-25T11:43:15.8008928Z Uploaded bytes 33554432
+build_job	Upload Artifact	2026-12-25T11:43:15.8821638Z Uploaded bytes 41943040
+build_job	Upload Artifact	2026-12-25T11:43:16.1909470Z Uploaded bytes 50331648
+build_job	Upload Artifact	2026-12-25T11:43:16.4390555Z Uploaded bytes 58720256
+build_job	Upload Artifact	2026-12-25T11:43:16.5401013Z Uploaded bytes 60033742
+build_job	Upload Artifact	2026-12-25T11:43:16.5824803Z Finished uploading artifact content to blob storage!
+build_job	Upload Artifact	2026-12-25T11:43:16.5828490Z SHA256 digest of uploaded artifact zip is af2937dca11d6ff5c7f99eac9a28a3a6430629ec10318145069c751fae6ad7be
+build_job	Upload Artifact	2026-12-25T11:43:16.5831009Z Finalizing artifact upload
+build_job	Upload Artifact	2026-12-25T11:43:16.9167221Z Artifact user-service-artifact.zip successfully finalized. Artifact ID 17846203231
+build_job	Upload Artifact	2026-12-25T11:43:16.9168632Z Artifact user-service-artifact has been successfully uploaded! Final size is 60033742 bytes. Artifact ID is 17846203231
+build_job	Upload Artifact	2026-12-25T11:43:16.9178294Z Artifact download URL: https://github.com/ng-trng-phcc/md05_ss07_bai_02/actions/runs/51779573292/artifacts/17846203231
+build_job	Post Setup Java JDK 17	﻿2026-12-25T11:43:16.9469686Z Post job cleanup.
+build_job	Post Checkout code	﻿2026-12-25T11:43:17.0399916Z Post job cleanup.
+build_job	Post Checkout code	2026-12-25T11:43:17.1341742Z [command]/usr/bin/git version
+build_job	Post Checkout code	2026-12-25T11:43:17.1403509Z git version 2.56.1
+build_job	Post Checkout code	2026-12-25T11:43:17.1449583Z Temporarily overriding HOME='/home/runner/work/_temp/ad58d783-6915-4073-8bac-d92534034faf' before making global git config changes
+build_job	Post Checkout code	2026-12-25T11:43:17.1453589Z Adding repository directory to the temporary git global config as a safe directory
+build_job	Post Checkout code	2026-12-25T11:43:17.1456355Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02
+build_job	Post Checkout code	2026-12-25T11:43:17.1504529Z Removing SSH command configuration
+build_job	Post Checkout code	2026-12-25T11:43:17.1515840Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build_job	Post Checkout code	2026-12-25T11:43:17.1552836Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build_job	Post Checkout code	2026-12-25T11:43:17.1902968Z Removing HTTP extra header
+build_job	Post Checkout code	2026-12-25T11:43:17.1904176Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build_job	Post Checkout code	2026-12-25T11:43:17.1950906Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build_job	Post Checkout code	2026-12-25T11:43:17.2341693Z Removing includeIf entries pointing to credentials config files
+build_job	Post Checkout code	2026-12-25T11:43:17.2352326Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build_job	Post Checkout code	2026-12-25T11:43:17.2385399Z includeif.gitdir:/home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02/.git.path
+build_job	Post Checkout code	2026-12-25T11:43:17.2386877Z includeif.gitdir:/home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02/.git/worktrees/*.path
+build_job	Post Checkout code	2026-12-25T11:43:17.2388580Z includeif.gitdir:/github/workspace/.git.path
+build_job	Post Checkout code	2026-12-25T11:43:17.2389491Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+build_job	Post Checkout code	2026-12-25T11:43:17.2396444Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02/.git.path
+build_job	Post Checkout code	2026-12-25T11:43:17.2426057Z /home/runner/work/_temp/git-credentials-7a47ae50-a6c1-4454-ad92-ddfe03c2300d.config
+build_job	Post Checkout code	2026-12-25T11:43:17.2437445Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-7a47ae50\-a6c1\-4454\-ad92\-ddfe03c2300d\.config
+build_job	Post Checkout code	2026-12-25T11:43:17.2490822Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02/.git/worktrees/*.path
+build_job	Post Checkout code	2026-12-25T11:43:17.2527963Z /home/runner/work/_temp/git-credentials-7a47ae50-a6c1-4454-ad92-ddfe03c2300d.config
+build_job	Post Checkout code	2026-12-25T11:43:17.2544033Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/md05_ss07_bai_02/md05_ss07_bai_02/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-7a47ae50\-a6c1\-4454\-ad92\-ddfe03c2300d\.config
+build_job	Post Checkout code	2026-12-25T11:43:17.2583173Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+build_job	Post Checkout code	2026-12-25T11:43:17.2610061Z /github/runner_temp/git-credentials-7a47ae50-a6c1-4454-ad92-ddfe03c2300d.config
+build_job	Post Checkout code	2026-12-25T11:43:17.2693171Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-7a47ae50\-a6c1\-4454\-ad92\-ddfe03c2300d\.config
+build_job	Post Checkout code	2026-12-25T11:43:17.2696177Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+build_job	Post Checkout code	2026-12-25T11:43:17.2715620Z /github/runner_temp/git-credentials-7a47ae50-a6c1-4454-ad92-ddfe03c2300d.config
+build_job	Post Checkout code	2026-12-25T11:43:17.2737362Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-7a47ae50\-a6c1\-4454\-ad92\-ddfe03c2300d\.config
+build_job	Post Checkout code	2026-12-25T11:43:17.2793706Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build_job	Post Checkout code	2026-12-25T11:43:17.3121961Z Removing credentials config '/home/runner/work/_temp/git-credentials-7a47ae50-a6c1-4454-ad92-ddfe03c2300d.config'
+build_job	Complete job	﻿2026-12-25T11:43:17.3281082Z Cleaning up orphan processes
+build_job	Complete job	2026-12-25T11:43:17.3627984Z Terminate orphan process: pid (2401) (java)
+build_job	Complete job	2026-12-25T11:43:17.3740700Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

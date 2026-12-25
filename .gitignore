@@ -43,3 +43,12 @@ bin
 *.local.*
 
 *.bak
+
+# Assignment: keep generated/downloaded binaries and private configuration out of Git.
+.env
+.env.*
+*.pem
+*.key
+artifact-downloads/
+__pycache__/
+*.pyc

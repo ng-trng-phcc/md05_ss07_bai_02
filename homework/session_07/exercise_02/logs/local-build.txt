@@ -1,0 +1,92 @@
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
+
+------------------------------------------------------------
+Gradle 9.5.1
+------------------------------------------------------------
+
+Build time:    2026-05-12 13:19:42 UTC
+Revision:      fd78213f09782e62ca4957f9cfd3d90c6c3f1767
+
+Kotlin:        2.3.20
+Groovy:        4.0.29
+Ant:           Apache Ant(TM) version 1.10.15 compiled on August 25 2024
+Launcher JVM:  17.0.21.1 (Eclipse Adoptium 17.0.21.1+2)
+Daemon JVM:    /tmp/opencode/ss07-bai02-jdk17/jdk-17.0.21.1+2 (no Daemon JVM specified, using current Java home)
+OS:            Linux 7.3.5-1-default amd64
+
+Starting a Gradle Daemon, 1 incompatible Daemon could not be reused, use --status for details
+> Task :clean
+> Task :compileJava
+> Task :processResources
+> Task :classes
+> Task :resolveMainClassName
+> Task :bootJar
+
+[Incubating] Problems report is available at: file:///home/white_ember/DevOps-Lab/md05_ss07_bai_02/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.5.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 25s
+5 actionable tasks: 5 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.1/userguide/configuration_cache_enabling.html
+
+--- build/libs ---
+user-service.jar 66720259 bytes
+total 64M
+-rw-r--r--. 1 white_ember white_ember 64M Dec 25 18:39 user-service.jar
+
+--- sha256 ---
+d1b04668dfb864e410e90948aed029d07d9560f13b183cdb68b0e78a4812d386  build/libs/user-service.jar
+
+--- archive validation ---
+META-INF/MANIFEST.MF
+org/springframework/boot/loader/launch/JarLauncher.class
+BOOT-INF/classes/
+BOOT-INF/classes/com/
+BOOT-INF/classes/com/quickbite/
+BOOT-INF/classes/com/quickbite/user_service/
+BOOT-INF/classes/com/quickbite/user_service/UserServiceApplication.class
+BOOT-INF/classes/com/quickbite/user_service/configs/
+BOOT-INF/classes/com/quickbite/user_service/configs/DataSeeder.class
+BOOT-INF/classes/com/quickbite/user_service/configs/SwaggerConfig.class
+BOOT-INF/classes/com/quickbite/user_service/configs/filter/
+BOOT-INF/classes/com/quickbite/user_service/configs/filter/JwtTokenFilter.class
+BOOT-INF/classes/com/quickbite/user_service/configs/filter/TraceIdFilter.class
+BOOT-INF/classes/com/quickbite/user_service/configs/jwt/
+BOOT-INF/classes/com/quickbite/user_service/configs/jwt/JwtUtils.class
+BOOT-INF/classes/com/quickbite/user_service/configs/principle/
+BOOT-INF/classes/com/quickbite/user_service/configs/principle/MyUserDetails$MyUserDetailsBuilder.class
+BOOT-INF/classes/com/quickbite/user_service/configs/principle/MyUserDetails.class
+BOOT-INF/classes/com/quickbite/user_service/configs/principle/MyUserDetailsService.class
+BOOT-INF/classes/com/quickbite/user_service/configs/security/
+BOOT-INF/classes/com/quickbite/user_service/configs/security/SecurityConfig.class
+BOOT-INF/classes/com/quickbite/user_service/controllers/
+BOOT-INF/classes/com/quickbite/user_service/controllers/AuthController.class
+BOOT-INF/classes/com/quickbite/user_service/controllers/GlobalExceptionHandler.class
+BOOT-INF/classes/com/quickbite/user_service/controllers/UserAddressController.class
+BOOT-INF/classes/com/quickbite/user_service/controllers/UserController.class
+BOOT-INF/classes/com/quickbite/user_service/controllers/UserWalletController.class
+BOOT-INF/classes/com/quickbite/user_service/models/
+BOOT-INF/classes/com/quickbite/user_service/models/dtos/
+BOOT-INF/classes/com/quickbite/user_service/models/dtos/ApiResponse.class
+Manifest-Version: 1.0
+Main-Class: org.springframework.boot.loader.launch.JarLauncher
+Start-Class: com.quickbite.user_service.UserServiceApplication
+Spring-Boot-Version: 4.1.0
+Spring-Boot-Classes: BOOT-INF/classes/
+Spring-Boot-Lib: BOOT-INF/lib/
+Spring-Boot-Classpath-Index: BOOT-INF/classpath.idx
+Spring-Boot-Layers-Index: BOOT-INF/layers.idx
+Build-Jdk-Spec: 17
+Implementation-Title: user_service
+Implementation-Version: 0.0.1-SNAPSHOT
+
+
+--- file ---
+build/libs/user-service.jar: Java archive data (JAR) Zip archive data, at least v2.0 to extract, compression method=deflate

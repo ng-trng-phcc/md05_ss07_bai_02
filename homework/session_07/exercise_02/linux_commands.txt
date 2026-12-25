@@ -1,0 +1,141 @@
+# SS07 / Exercise 02 — actual execution commands, chronological record.
+# No token values or unrelated shell history included. Final run values are
+# resolved from the final main SHA, not hardcoded to the implementation run.
+
+# 1. Preflight / source discovery (read-only)
+git --version
+gh --version
+gh auth status
+gh api user --jq .login
+java -version
+ssh -T git@github.com
+df -h /home/white_ember
+free -h
+gh api repos/ng-trng-phcc/md05_ss07_bai_02
+SRC=/home/white_ember/Downloads/Backup_OS/DevOps-Lab/md05_ss05_bai_04/user-service
+git -C "${SRC%/user-service}" rev-parse HEAD
+git -C "${SRC%/user-service}" remote get-url origin
+git -C "${SRC%/user-service}" status --short
+git -C "${SRC%/user-service}" ls-files --stage -- user-service/gradlew
+cat "$SRC/build.gradle"
+cat "$SRC/settings.gradle"
+cat "$SRC/gradle/wrapper/gradle-wrapper.properties"
+
+# 2. Research: official URLs consulted through read-only webfetch
+# https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+# https://github.com/actions/checkout
+# https://github.com/actions/checkout/releases
+# https://github.com/marketplace/actions/checkout
+# https://github.com/actions/setup-java
+# https://github.com/actions/upload-artifact
+# https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+# https://docs.spring.io/spring-boot/gradle-plugin/packaging.html
+# https://docs.gradle.org/current/dsl/org.gradle.api.tasks.bundling.AbstractArchiveTask.html
+gh api repos/actions/checkout/releases/latest --jq '{tag_name,published_at,html_url,name}'
+gh api repos/actions/setup-java/releases/latest --jq '{tag_name,html_url}'
+gh api 'repos/actions/checkout/contents/action.yml?ref=v7' --jq .content | base64 -d
+gh api 'repos/actions/upload-artifact/contents/action.yml?ref=v4' --jq .content | base64 -d
+
+# 3. Prepare separate source copy; no original .git/build/cache/workflows copied
+DST=/home/white_ember/DevOps-Lab/md05_ss07_bai_02
+mkdir -p "$DST/.github/workflows" "$DST/docs/legacy" "$DST/homework/session_07/exercise_02"
+cp -a "$SRC/build.gradle" "$SRC/settings.gradle" "$SRC/gradlew" "$SRC/gradlew.bat" "$SRC/.gitattributes" "$SRC/.gitignore" "$DST/"
+cp -a "$SRC/gradle" "$SRC/src" "$DST/"
+cd "$DST"
+diff -qr "$SRC/gradle" gradle
+diff -qr "$SRC/src" src
+
+# 4. Local build trial — Java21 host could not find requested Java17 toolchain
+chmod +x ./gradlew
+./gradlew --version
+./gradlew clean bootJar
+
+# 5. Temporary official Temurin17, not a system install or global Java change
+curl -fsSL 'https://api.adoptium.net/v3/assets/latest/17/hotspot?architecture=x64&image_type=jdk&os=linux&vendor=eclipse'
+mkdir -p /tmp/opencode/ss07-bai02-jdk17
+curl -fL --retry 2 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jdk_x64_linux_hotspot_17.0.21.1_2.tar.gz' -o /tmp/opencode/ss07-bai02-jdk17/temurin17.tar.gz
+echo '0b0ac5eab6db6abaec68c9913bcddb31321e5da411c45073d520d9c125e6f7b4  /tmp/opencode/ss07-bai02-jdk17/temurin17.tar.gz' | sha256sum -c -
+tar -xzf /tmp/opencode/ss07-bai02-jdk17/temurin17.tar.gz -C /tmp/opencode/ss07-bai02-jdk17
+export JAVA_HOME='/tmp/opencode/ss07-bai02-jdk17/jdk-17.0.21.1+2'
+export PATH="$JAVA_HOME/bin:$PATH"
+java -version
+./gradlew --version
+./gradlew clean bootJar
+find build/libs -maxdepth 1 -type f -name '*.jar' -printf '%f %s bytes\n'
+ls -lh build/libs/
+sha256sum build/libs/user-service.jar
+jar tf build/libs/user-service.jar
+unzip -p build/libs/user-service.jar META-INF/MANIFEST.MF
+unzip -t build/libs/user-service.jar
+
+# 6. Local Git only, initial completed workflow push
+git init -b main
+git config user.name 'ng.trgg.phcc'
+git config user.email 'phuockt04062005@gmail.com'
+git add src gradle gradlew gradlew.bat build.gradle settings.gradle .gitattributes .gitignore .github docs README.md
+git update-index --chmod=-x gradlew
+git diff --cached --check -- .github docs README.md
+git ls-files --stage -- gradlew gradle/wrapper/gradle-wrapper.jar
+git commit -m '25-12-26 | md05_ss07_bài_02 | complete CI artifact workflow'
+gh repo create ng-trng-phcc/md05_ss07_bai_02 --public --description 'Rikkei DevOps SS07 Exercise 02 - verified QuickBite user-service CI artifacts' --source=. --remote=origin --push
+gh api repos/ng-trng-phcc/md05_ss07_bai_02/actions/permissions
+gh run list --branch main --limit 5 --json databaseId,headSha,status,conclusion,url
+gh run watch 51779573292 --exit-status
+chmod 644 gradlew
+
+# 7. Actual remote implementation logs / metadata / download
+mkdir -p /tmp/opencode/ss07-bai02/logs /tmp/opencode/ss07-bai02/implementation-artifact
+GH_PAGER=cat gh run view 51779573292 --json databaseId,headSha,status,conclusion,url,jobs > /tmp/opencode/ss07-bai02/implementation-run.json
+GH_PAGER=cat gh run view 51779573292 --log > /tmp/opencode/ss07-bai02/logs/implementation-run.txt
+gh api repos/ng-trng-phcc/md05_ss07_bai_02/actions/runs/51779573292/artifacts > /tmp/opencode/ss07-bai02/implementation-artifacts.json
+gh run download 51779573292 --name user-service-artifact --dir /tmp/opencode/ss07-bai02/implementation-artifact
+find /tmp/opencode/ss07-bai02/implementation-artifact -type f -printf '%f %s bytes\n'
+sha256sum /tmp/opencode/ss07-bai02/implementation-artifact/user-service.jar
+unzip -t /tmp/opencode/ss07-bai02/implementation-artifact/user-service.jar
+# Python independently parsed the CI log SHA256 and asserted equality with the downloaded JAR.
+
+# 8. Authentic evidence, independent browser/Kitty only on workspace10
+agent-browser skills get core --ref commands
+agent-browser session id --scope worktree --prefix ss07-bai02
+agent-browser --session ss07-bai02-bf55dad7073c --headed open 'https://github.com/ng-trng-phcc/md05_ss07_bai_02/actions/runs/51779573292'
+agent-browser --session ss07-bai02-bf55dad7073c set viewport 1800 1400
+agent-browser --session ss07-bai02-bf55dad7073c screenshot homework/session_07/exercise_02/03_github_actions_success.png
+# Kitty captures: actual stored logs / API step conclusions / downloaded JAR hashes.
+# A minimal Wayland client listed ext_foreign_toplevel identifiers, enabling
+# grim -T IDENTIFIER FILE.png to capture only the dedicated Kitty window.
+python3 /tmp/opencode/ss07-bai02/capture-kitty.py /tmp/opencode/ss07-bai02/show-local.sh homework/session_07/exercise_02/02_local_gradle_build_success.png
+python3 /tmp/opencode/ss07-bai02/capture-kitty.py /tmp/opencode/ss07-bai02/show-steps.sh homework/session_07/exercise_02/04_all_ci_steps_success.png
+python3 /tmp/opencode/ss07-bai02/capture-kitty.py /tmp/opencode/ss07-bai02/show-upload.sh homework/session_07/exercise_02/06_artifact_upload_logs.png
+python3 /tmp/opencode/ss07-bai02/capture-kitty.py /tmp/opencode/ss07-bai02/show-download.sh homework/session_07/exercise_02/07_downloaded_jar_verification.png
+python3 /tmp/opencode/ss07-bai02/capture-kitty.py /tmp/opencode/ss07-bai02/show-integrity.sh homework/session_07/exercise_02/08_artifact_integrity_verified.png
+file homework/session_07/exercise_02/*.png
+sha256sum homework/session_07/exercise_02/*.png
+
+# 9. Final docs commit, its own run, independent final download (variables resolved at execution)
+git diff --check
+git add README.md .gitignore docs scripts homework/session_07/exercise_02
+git commit -m '25-12-26 | md05_ss07_bài_02'
+git push origin main
+FINAL_SHA=$(git rev-parse HEAD)
+git ls-remote origin refs/heads/main
+gh run list --branch main --limit 10 --json databaseId,headSha,status,conclusion,url
+FINAL_RUN_ID=$(gh run list --branch main --limit 10 --json databaseId,headSha --jq ".[] | select(.headSha==\"$FINAL_SHA\") | .databaseId" | head -1)
+gh run watch "$FINAL_RUN_ID" --exit-status
+python3 scripts/verify-ci-artifact.py "$FINAL_RUN_ID" /tmp/opencode/ss07-bai02/final-verification --expected-sha "$FINAL_SHA"
+
+# 10. Release: use ONLY the final run's independently downloaded JAR
+# Notes are generated using final-verification/verification.json.
+E=homework/session_07/exercise_02
+V=/tmp/opencode/ss07-bai02/final-verification
+gh release create ss07-bai-02 --target "$FINAL_SHA" \
+  --title 'Session 07 - Exercise 02 - CI Workflow and Artifact Management' \
+  --notes-file /tmp/opencode/ss07-bai02/release-notes.md \
+  "$E"/0*.png "$E/linux_commands.txt" .github/workflows/ci.yml \
+  docs/research-notes.md docs/artifact-verification.md \
+  "$V/download/user-service.jar" "$V/user-service.jar.sha256"
+gh release view ss07-bai-02
+gh api repos/ng-trng-phcc/md05_ss07_bai_02/releases/tags/ss07-bai-02
+# Download all Release assets to a temporary directory; verify remote sizes/digests and JAR hash.
+gh release download ss07-bai-02 --dir /tmp/opencode/ss07-bai02/release-download
+sha256sum -c /tmp/opencode/ss07-bai02/final-verification/user-service.jar.sha256
+git status --short --branch
